@@ -1,0 +1,118 @@
+/* SPDX-License-Identifier: MIT */
+/* Stand-in written for this repo. Theme variables and the few utility classes the page code uses. */
+
+:root {
+  --cc-text: #2b2b3a;
+  --cc-muted: #6b6b80;
+  --cc-bg: #f6f1e7;
+  --cc-bg2: #ece5d6;
+  --cc-paper: #fffaf0;
+  --cc-card: #ffffff;
+  --cc-line: #2b2b3a;
+  --cc-dot: #e4dccb;
+  --cc-lavender: #cfc5f2;
+  --cc-mint: #bfeccf;
+  --cc-butter: #fbe9a6;
+  --cc-coral: #f6b4a8;
+  --cc-ok: #2f9e5e;
+  --cc-warn: #8a5a00;
+  --cc-warnbg: #fff1c9;
+  --cc-bad: #a52a22;
+  --cc-badbg: #fcd9d4;
+  --cc-demi-rim: #c8742e;
+  --cc-r: 22px;
+  --cc-sh: 6px 6px 0;
+  --cc-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cc-text: #f1ecff;
+    --cc-muted: #aaa6c4;
+    --cc-bg: #1d1b29;
+    --cc-bg2: #26233a;
+    --cc-paper: #232035;
+    --cc-card: #2f2b47;
+    --cc-line: #0d0c14;
+    --cc-dot: #2c2942;
+    --cc-lavender: #5b4fa3;
+    --cc-mint: #2f7a55;
+    --cc-butter: #8a7420;
+    --cc-coral: #a8473a;
+    --cc-ok: #5fd18d;
+    --cc-warn: #f3cd6a;
+    --cc-warnbg: #473a15;
+    --cc-bad: #ff9f96;
+    --cc-badbg: #4d2420;
+    --cc-demi-rim: #e39a52;
+  }
+  .bubbleMine, [class*="bubbleMine"] { color: #f1ecff; }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--cc-bg);
+  color: var(--cc-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+button, textarea { font: inherit; color: inherit; cursor: pointer; }
+textarea { cursor: text; }
+button:disabled { cursor: default; }
+pre { margin: 0; }
+
+@keyframes cc-pop {
+  from { opacity: 0; transform: scale(0.96) translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.cc-pop { animation: cc-pop 0.22s var(--cc-ease) both; }
+@media (prefers-reduced-motion: reduce) {
+  .cc-pop { animation: none; }
+}
+
+/* Utility classes the page code uses (a small stand-in for the real utility stylesheet). */
+.h-3 { height: 0.75rem; }
+.w-3 { width: 0.75rem; }
+.h-3\.5 { height: 0.875rem; }
+.w-3\.5 { width: 0.875rem; }
+.h-4 { height: 1rem; }
+.w-4 { width: 1rem; }
+.h-\[18px\] { height: 18px; }
+.w-\[18px\] { width: 18px; }
+.h-\[calc\(100dvh-3rem\)\] { height: 100dvh; }
+.md\:h-dvh { height: 100dvh; }
+.min-w-0 { min-width: 0; }
+.flex-1 { flex: 1 1 0%; }
+.fill-current { fill: currentColor; }
+.mt-0\.5 { margin-top: 0.125rem; }
+.mt-1\.5 { margin-top: 0.375rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-\[13px\] { font-size: 13px; }
+.text-\[0\.85em\] { font-size: 0.85em; }
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.whitespace-pre-wrap { white-space: pre-wrap; }
+.break-words { overflow-wrap: break-word; }
+.break-all { word-break: break-all; }
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.space-y-1\.5 > * + * { margin-top: 0.375rem; }
+.underline { text-decoration: underline; }
+.decoration-2 { text-decoration-thickness: 2px; }
+.underline-offset-2 { text-underline-offset: 2px; }
+.decoration-cc-demi-rim { text-decoration-color: var(--cc-demi-rim); }
+.text-cc-text { color: var(--cc-text); }
+.bg-cc-bg2 { background-color: var(--cc-bg2); }
+.border { border-width: 1px; border-style: solid; }
+.border-cc-line\/30 { border-color: color-mix(in srgb, var(--cc-line) 30%, transparent); }
+.rounded-md { border-radius: 0.375rem; }
+.px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+.py-px { padding-top: 1px; padding-bottom: 1px; }
+
+/* The chat page fills the window; the module's .root is a column on phones and a row on desktop. */
+[data-demi-root] { width: 100%; max-width: 760px; margin: 0 auto; }

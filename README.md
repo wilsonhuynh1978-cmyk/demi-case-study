@@ -12,7 +12,7 @@ It also solves a smaller problem. A table of facts about products goes out of da
 
 ## Who it's for
 
-Anyone thinking about an AI assistant for themselves or their family, and anyone who has to explain the difference between a chatbot and an agent to someone else. You do not need to be technical to read the story. You need Node 22 or later only if you want to run the checks.
+Anyone thinking about an AI assistant for themselves or their family, and anyone who has to explain the difference between a chatbot and an agent to someone else. You do not need to be technical to read the story. You need Node 22.18 or later only if you want to run the checks and the code.
 
 ## A chatbot answers
 
@@ -111,14 +111,14 @@ flowchart TD
 
 I wanted to talk to her, not type at her. So there is a phone app and a page. The phone app is where the voice lives.
 
-On a call the app shows live captions. A "Look" button shares the camera, so she answers from what is in view. I can tap a thing on screen to ask about it. Only the word "stop" interrupts her. Faces are blurred at home before a picture reaches a cloud model, except one travel feature where I chose speed.
+On a call the app shows live captions. A "Look" button shares the camera, and so does asking her out loud to look, so she answers from what is in view. I can tap a thing on screen to ask about it. Only "stop" and a few short spoken commands interrupt her. Faces are blurred at home before a picture reaches a cloud model, except one travel feature where I chose speed.
 
 The Demi page is the other half. It has a chat thread, cards for what she is chasing, approve buttons and tap replies.
 
 What made it feel like a conversation, and what failed first:
 
 - She keeps listening after a question, so I can answer without tapping.
-- The first version lowered her volume at any noise in the room. That was wrong. Now only "stop" interrupts her, and other noise and other words are ignored.
+- The first version lowered her volume at any noise in the room. That was wrong. Now only "stop" and a few short spoken commands interrupt her, and other noise and other talk are ignored.
 - A small delay before each reply is noticeable on a call. Any step that adds delay has to earn its place.
 - On the first call of the day she starts with what matters today and asks if I want more.
 - Camera sharing needs a clear sign that it is on. Mine is a red frame, so I always know.
@@ -129,8 +129,61 @@ What made it feel like a conversation, and what failed first:
 flowchart LR
     A[My voice] --> B[The model]
     B --> C[Her voice]
-    D[Camera, only if I tap Look] -.-> B
+    D[Camera, only if I tap Look or ask her to look] -.-> B
 ```
+
+## The app's code
+
+This repo now holds real code from the phone app, the home-computer relay and the page, so you can read how the conversation and the camera sharing work. It is a part of the code, not all of it. Every file under `app/` is one of three things:
+
+- **real**: copied from my system and cleaned. Names, addresses and settings that belong to my family were taken out. Parts were also cut out, and a few lines were changed so the rest can run here.
+- **stand-in**: written for this repo, so that the real parts can run on made-up data.
+- **read-along**: real code published to be read, with the result of a private test run stated. This repo does not promise it builds on your machine. All the Kotlin is read-along, and there is no build file for it.
+
+The map of `app/`:
+
+- `app/phone/call/` and `app/phone/see/`: the phone app's call and camera code (Kotlin, read-along).
+- `app/relay/core/`: the relay's turn-taking pieces (Python, real). A turn is one person's go at speaking.
+- `app/relay/stub/` and `app/relay/talk.py`, `app/relay/call_demo.py`: a stub relay and two small programs that run it (Python, stand-in, plus the real pretend phone). The stub model is `SlowMockBrain` in `app/relay/core/brain.py`, which is real code.
+- `app/page/ui/`: the chat column of the Demi page (TypeScript, real).
+- `app/page/fake/` and `app/page/site/`: a fake gateway and the small site that serves the page on made-up data (TypeScript, stand-in).
+
+Every file, with its label:
+
+| Files | Label |
+|---|---|
+| `app/phone/call/`: `CallProto.kt`, `CallModel.kt`, `CallAnim.kt`, `Relisten.kt`, `DemiState.kt`, `Wav.kt`, `Outbox.kt`, `CallLayout.kt`, `MicLevel.kt`, `CallCounters.kt` | real, read-along |
+| `app/phone/call/test/`: `CallProtoTest.kt`, `CallAudio2132Test.kt`, `CallModelTest.kt`, `CallAnimTest.kt`, `DemiStateBeatsTest.kt`, `CallLayoutTest.kt`, `RelistenTest.kt`, `WavOutboxTest.kt` | real, read-along |
+| `app/phone/see/`: `FramePick.kt`, `ShareFlow.kt`, `CamProto.kt`, `CamBus.kt`, `MidTurn.kt`, `TapMath.kt`, `HudCore.kt`, `RelayAuthException.kt` | real, read-along |
+| `app/phone/see/test/`: `FramePickTest.kt`, `ShareFlowTest.kt`, `CamProtoTest.kt`, `MidTurnLookTest.kt`, `TapMathTest.kt` | real, read-along |
+| `app/relay/core/`: `brain.py`, `stopword.py`, `turns.py`, `vad.py`, `coord_scrub.py`, `callcfg.py` | real |
+| `app/relay/core/__init__.py`, `app/relay/stub/__init__.py` | stand-in |
+| `app/relay/stub/call_client.py` (the pretend phone) | real |
+| `app/relay/stub/relay.py` (the stub relay) | stand-in |
+| `app/relay/talk.py`, `app/relay/call_demo.py` | stand-in |
+| `app/relay/test/`: `python.mjs`, `talk.test.mjs`, `call_demo.test.mjs` | stand-in |
+| `app/page/ui/`: `DemiApp.tsx`, `RichText.tsx`, `demi-chips.ts`, `demi-chips.test.mjs`, `demi-types.ts`, `DemiFace.tsx`, `demi.module.css`, `format.ts`, `useKeyboardViewport.ts` | real |
+| `app/page/ui/`: `useNow.ts`, `words.ts`, `stand-in.css` | stand-in |
+| `app/page/fake/`: `fakeGateway.ts`, `fakeData.ts`, `fakeGateway.test.ts` | stand-in |
+| `app/page/site/`: `next.config.ts`, `tsconfig.json`, `start.mjs`, `start.test.mjs`, `app/layout.tsx`, `app/page.tsx`, `app/api/fake-demi/route.ts` | stand-in |
+
+The front doors, where tests and readers should start:
+
+- `app/relay/talk.py`: text in, a stub model answers, sentences come out, and the word "stop" cuts her off. Its last line is `TALK: OK` or `TALK: FAIL (<why>)`.
+- `app/relay/call_demo.py`: starts the stub relay on this computer, a pretend phone calls it, says a made-up line, hears sentences come back and says "stop". Its last line is `CALL: OK` or `CALL: FAIL (<why>)`.
+- `app/page/ui/DemiApp.tsx` is the page's entry. Its tested doors are `app/page/ui/demi-chips.ts` (tap replies) and `app/page/fake/fakeGateway.ts` (the fake gateway).
+- `app/phone/call/CallProto.kt`, `app/phone/call/CallModel.kt`, `app/phone/see/FramePick.kt` (which Frame to send), `app/phone/see/ShareFlow.kt` and `app/phone/see/TapMath.kt` for the phone.
+
+The stand-ins have no login and are not how the real ones are protected. The stub relay and the page listen on this computer only and run on made-up data. Do not put either one on a network.
+
+About the page: the face is a simple code-drawn one. The real page uses 3D art with moods, which is not in this repo. The page here has the chat column, approval cards and tap replies only. Its other panels are not here, and neither are the loose-end cards. It uses a small stand-in stylesheet, so it looks close to the real page, not the same.
+
+Left out on purpose, and why:
+
+- Everything that decides who may connect to the relay and what she may see or do. That is the part that guards the house, and I do not describe how it works.
+- The face blur, her prompts, the models, the list of voices, and a privacy filter for words about people. They are private, or they are not mine to share.
+- The 3D art, sounds, icons and fonts, the mood camera, the pet, travel, and the page's goals, feed, connectors, activity and browser panels.
+- A few Kotlin tests that need the Android toolkit or read my live files. Only the plain ones are here.
 
 ## What I would do now
 
@@ -148,17 +201,24 @@ flowchart TD
 
 ## Try it in five minutes
 
-You need Node 22 or later. There is no install step and no dependencies.
+You need Node 22.18 or later, and Python 3.10 or later for the relay demos.
 
 ```
 git clone https://github.com/wilsonhuynh1978-cmyk/demi-case-study.git
 cd demi-case-study
+npm install
 npm test
 npm run check
-npm run table
+python app/relay/talk.py
+pip install numpy wsproto
+python app/relay/call_demo.py
+npm run page
 ```
 
-`npm test` runs the tests and ends with `fail 0`. `npm run check` reads the data file and this README and ends with `CLAIMS: OK`. `npm run table` prints the comparison table, the same one above.
+`npm install` needs the network once, for the page. `npm test` ends with `fail 0`. `npm run check` ends with `CLAIMS: OK`. `npm run table` prints the comparison table.
+`python app/relay/talk.py` ends with `TALK: OK`, and `python app/relay/call_demo.py` ends with `CALL: OK`.
+`npm run page` starts the page on this computer only and prints its address. Open that address.
+Without numpy and wsproto, 6 of the 9 call-demo tests skip by name.
 
 ## Evidence it works
 
@@ -175,32 +235,61 @@ The tests start the claim checker as a child process on made-up data in a tempor
 - more than five reasons are cut to five plus a count
 - an unknown command fails with a usage line
 
+The code has its own tests. They all use made-up data, and they never print a value that could be private.
+
+- `app/relay/test/talk.test.mjs` runs `talk.py` as a child process: the built-in demo ends `TALK: OK`; a long answer comes out as separate sentences; "stop" cuts her off after the first sentence, and so does "Demi, stop please"; "can you stop" and "bus stop" do not; a different name list changes who the stop word is for; a settings file can let any line cut her off; a settings file that is not JSON falls back to the safe default; a half-said line joins the next one into one turn; made-up coordinates in a note come out as `[location]`; no input, an unknown option and a missing Python are clean failures.
+- `app/relay/test/call_demo.test.mjs` runs `call_demo.py`: the call ends `CALL: OK`, she is cut off mid-answer and no old audio arrives after the cut, the stub relay refuses any host but this computer and any path but the call path, and nothing under `app/relay/stub/` carries a login header. Without numpy and wsproto, 6 of its 9 tests skip, and each says so by name.
+- `app/page/fake/fakeGateway.test.ts` runs the fake gateway: a sent message appears, "typing" shows, a reply with tap replies arrives, a tap reply gets an answer, an approval can be allowed or denied, bad input is refused, stop clears the reply, and the state you read is a copy.
+- `app/page/ui/demi-chips.test.mjs` runs the tap-reply parser on its own examples.
+- `app/page/site/start.test.mjs` runs a copy of the page starter in an empty folder and checks that it says next is not installed and stops.
+
+The Kotlin tests passed in a private run on my computer: 110 tests. They are read-along: this repo has no build file for them.
+
 Every Claim in the table has its official page and the date I checked it. The check fails after 60 days on purpose, so an old table cannot pass as a current one.
 
 ## Words and shape
 
-The words are in `GLOSSARY.md`: Chatbot, Agent, Harness, Ready-made assistant, Home-built assistant, Claim and Loose end.
+The words are in `GLOSSARY.md`: Chatbot, Agent, Harness, Ready-made assistant, Home-built assistant, Claim, Loose end, Call, Relay, Turn, Stub model, Stub relay, Fake gateway, Frame, Tap reply and Read-along code.
 
 - `data/comparison.json` holds the table: one entry per product, with each Claim's text, source page and date checked, and the list of the maker's own sites.
 - `bin/claims.mjs` is the front door. `node bin/claims.mjs check` ends with `CLAIMS: OK` or `CLAIMS: FAIL (<why>)`. `node bin/claims.mjs table` prints the table.
-- `test/claims.test.mjs` holds the tests.
+- `test/claims.test.mjs` holds the tests for the claim checker.
+- `app/` holds the code, as mapped in "The app's code" above. A Call is one spoken conversation between the phone and the Relay, the program on the home computer that the phone calls. The stub relay and the stub model stand in for the real relay and the real model, and the fake gateway stands in for the page's back end.
 
 ## Limits and safety
 
 - Facts are dated, and prices change. Check the maker's page for today's price.
 - This is not a review, a test or a ranking of any product.
 - Demi is described in general words on purpose.
-- The app's code is planned for a later release, after its own review. This release has no app code.
+- The app's code here is a part of the real code, cleaned before release. The stand-ins that run it have no login and are not how the real ones are protected.
+- The Kotlin is read-along code. There is no build file, and I do not promise it builds on your machine.
 - The checker proves a Claim has a source and a date. It cannot prove the maker's page says what the table says. Each page was opened and read on the date shown.
 
 ## What it does not reveal
 
-Nothing private. No names of people, no real messages, no settings, no code from the assistant, and no description of how its safety controls work.
+Nothing private. No names of people, no real messages, no settings, and no description of how its safety controls work. The code from the assistant that is here was cleaned of private values, and the rest of it stays home.
 
 ## License and dependencies
 
-MIT. No dependencies. Node 22 or later. The tests use Node's built-in test runner.
+This repo is MIT. Node 22.18 or later. The tests use Node's built-in test runner.
+
+The direct npm dependencies are all under permissive licences:
+
+| Package | Version | Licence |
+|---|---|---|
+| next | 16.2.7 | MIT |
+| react | 19.2.4 | MIT |
+| react-dom | 19.2.4 | MIT |
+| lucide-react | 1.17.0 | ISC |
+| typescript (dev) | 5.9.3 | Apache-2.0 |
+| @types/react (dev) | 19.2.17 | MIT |
+| @types/react-dom (dev) | 19.2.3 | MIT |
+| @types/node (dev) | 20.19.42 | MIT |
+
+`next` brings its own dependencies, under their own licences. Outside the usual permissive set (MIT, ISC, BSD, Apache-2.0), my install found `caniuse-lite` (CC-BY-4.0), `tslib` (0BSD), and optional image packages named `@img/sharp-...` (LGPL-3.0-or-later; npm installs only the one that matches your machine). None of them is copied into this repo.
+
+The call demo needs two Python libraries: numpy (BSD-3-Clause) and wsproto (MIT). The Kotlin is read-along code with no build file. A private run of it needs JUnit 4 (EPL-1.0), org.json and kotlinx-coroutines, which are not part of this repo.
 
 ## Stands alone
 
-Yes. A clean clone runs `npm test`, `npm run check` and `npm run table` with no network and no files from anywhere else. Nothing here calls into another system.
+Yes, after one `npm install`, which needs the network once. The code calls nothing outside this computer, and no file from anywhere else is needed. The page is started with the framework's usage reporting switched off, though the framework's development server may still ask the npm registry whether a newer version exists. The page and the stub relay listen on this computer only.

@@ -1,0 +1,167 @@
+/* SPDX-License-Identifier: MIT */
+/* Real code from the Demi page, cleaned for this repo. */
+/* Demi chat: cream and pastel, tokens only. Motion stays under 400 ms; loops stop under reduced motion. */
+.root { display: flex; flex-direction: column; min-height: 0; color: var(--cc-text); }
+@media (min-width: 1024px) { .root { flex-direction: row; gap: 1rem; padding: 1rem; } }
+
+.chat {
+  position: relative; display: flex; flex: 1 1 0%; flex-direction: column; min-height: 0; overflow: hidden;
+  background: var(--cc-paper);
+}
+@media (min-width: 1024px) {
+  .chat { border: 2px solid var(--cc-line); border-radius: var(--cc-r); box-shadow: var(--cc-sh) var(--cc-line); }
+}
+
+.header {
+  display: flex; flex-shrink: 0; align-items: center; gap: .75rem; padding: .5rem .75rem;
+  background: var(--cc-lavender); color: #2B2B3A; border-bottom: 2px solid var(--cc-line);
+}
+.avatar { width: 52px; flex-shrink: 0; }
+.name { font-family: var(--font-fredoka), system-ui, sans-serif; font-weight: 700; font-size: 1.05rem; line-height: 1.1; }
+.status { font-size: .78rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.statusBad { color: #7a1f19; }
+.stop {
+  display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; justify-content: center; gap: .4rem;
+  border: 2px solid var(--cc-line); border-radius: 999px; background: var(--cc-coral); color: #2B2B3A;
+  padding: 0 .9rem; font-weight: 800; font-size: .8rem; box-shadow: 3px 3px 0 var(--cc-line);
+}
+
+.tabs { display: flex; flex-shrink: 0; gap: .25rem; padding: .35rem; background: var(--cc-bg2); border-bottom: 2px solid var(--cc-line); }
+.tab {
+  position: relative; display: flex; flex: 1 1 0%; min-height: 44px; align-items: center; justify-content: center; gap: .35rem;
+  border: 2px solid transparent; border-radius: 14px; padding: 0 .5rem; font-size: .8rem; font-weight: 700; color: var(--cc-muted);
+  transition: background-color .16s ease, transform .16s var(--cc-ease);
+}
+.tab:active { transform: scale(.96); }
+.tabOn { background: var(--cc-card); color: var(--cc-text); border-color: var(--cc-line); }
+.badge {
+  min-width: 1.1rem; border-radius: 999px; background: var(--cc-butter); color: #2B2B3A; border: 1.5px solid var(--cc-line);
+  padding: 0 .3rem; font-size: .68rem; font-weight: 800; line-height: 1rem; text-align: center;
+}
+.pip { width: .5rem; height: .5rem; border-radius: 999px; background: var(--cc-ok); }
+
+.errors {
+  flex-shrink: 0; padding: .4rem .75rem; font-size: .72rem; font-weight: 600;
+  background: var(--cc-warnbg); color: var(--cc-warn); border-bottom: 2px solid var(--cc-line);
+}
+
+.pane { display: flex; min-height: 0; flex: 1 1 0%; flex-direction: column; }
+.thread {
+  min-height: 0; flex: 1 1 0%; overflow-y: auto; padding: .75rem 0;
+  display: flex; flex-direction: column; gap: .45rem;
+  background-image: radial-gradient(var(--cc-dot) 1.2px, transparent 1.2px); background-size: 20px 20px;
+}
+.empty { margin: 0 auto; max-width: 20rem; padding: 1.5rem 1.5rem 0; text-align: center; color: var(--cc-muted); font-size: .85rem; }
+.emptyMascot { width: 120px; margin: 0 auto .5rem; }
+
+.day { display: flex; justify-content: center; padding: .25rem 0; }
+.dayPill {
+  border: 2px solid var(--cc-line); border-radius: 999px; background: var(--cc-butter); color: #2B2B3A;
+  padding: .1rem .7rem; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
+}
+
+.note { display: flex; justify-content: center; padding: 0 1.5rem; }
+.noteBtn {
+  max-width: 88%; min-height: 44px; border-radius: 14px; border: 2px dashed var(--cc-line);
+  background: var(--cc-bg2); color: var(--cc-muted); padding: .2rem .75rem; text-align: center; font-size: .72rem;
+}
+
+.row { display: flex; padding: 0 .75rem; }
+.rowMine { justify-content: flex-end; }
+.bubble {
+  position: relative; max-width: 86%; border: 2px solid var(--cc-line); border-radius: 18px;
+  padding: .4rem .7rem .3rem; font-size: .95rem; line-height: 1.4; box-shadow: 3px 3px 0 var(--cc-line);
+  background: var(--cc-card); color: var(--cc-text); border-top-left-radius: 6px;
+}
+@media (min-width: 640px) { .bubble { max-width: 74%; } }
+.bubbleMine { background: var(--cc-mint); color: #2B2B3A; border-top-left-radius: 18px; border-top-right-radius: 6px; }
+.bubbleWait { opacity: .7; }
+.tag { margin-bottom: .1rem; font-size: .7rem; font-weight: 800; }
+.meta { display: flex; align-items: center; justify-content: flex-end; gap: .25rem; margin-top: .1rem; font-size: .66rem; opacity: .75; }
+
+.approval {
+  width: 100%; max-width: 86%; border: 2px solid var(--cc-line); border-radius: 18px; background: var(--cc-warnbg);
+  color: var(--cc-text); padding: .75rem; box-shadow: 3px 3px 0 var(--cc-line);
+}
+.approvalHigh { background: var(--cc-badbg); }
+.approvalHead { display: flex; align-items: center; gap: .4rem; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.approvalHead small { margin-left: auto; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--cc-muted); }
+.pre {
+  margin-top: .5rem; max-height: 10rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+  border: 2px solid var(--cc-line); border-radius: 12px; background: var(--cc-card); padding: .5rem;
+  font-family: ui-monospace, monospace; font-size: .7rem; color: var(--cc-text);
+}
+.btnRow { display: flex; gap: .5rem; margin-top: .75rem; }
+.btn {
+  display: inline-flex; flex: 1 1 0%; min-height: 44px; align-items: center; justify-content: center; gap: .35rem;
+  border: 2px solid var(--cc-line); border-radius: 16px; background: var(--cc-mint); color: #2B2B3A;
+  font-weight: 800; font-size: .85rem; box-shadow: 3px 3px 0 var(--cc-line);
+  transition: transform .16s var(--cc-ease), box-shadow .16s ease;
+}
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--cc-line); }
+.btn:disabled { opacity: .5; }
+.btnDeny { background: var(--cc-badbg); color: var(--cc-bad); }
+
+/* Thinking row: Demi blinks and swishes her tail (globals.css); her bubble shows the dots while the mood is thinking. */
+.thinking { display: flex; align-items: flex-end; padding: 0 .75rem; }
+.thinkingMascot { width: 72px; flex-shrink: 0; }
+
+.jump {
+  position: absolute; bottom: 6rem; right: 1rem; z-index: 10; display: flex; width: 44px; height: 44px;
+  align-items: center; justify-content: center; border: 2px solid var(--cc-line); border-radius: 999px;
+  background: var(--cc-butter); color: #2B2B3A; box-shadow: 3px 3px 0 var(--cc-line);
+}
+
+.composer {
+  flex-shrink: 0; padding: .5rem .5rem max(.5rem, env(safe-area-inset-bottom));
+  background: var(--cc-bg2); border-top: 2px solid var(--cc-line);
+}
+.composerRow { display: flex; align-items: flex-end; gap: .5rem; }
+.input {
+  max-height: 10rem; min-height: 44px; flex: 1 1 0%; resize: none; border: 2px solid var(--cc-line); border-radius: 20px;
+  background: var(--cc-card); color: var(--cc-text); padding: .6rem 1rem; font-size: 16px; line-height: 1.3;
+}
+.input::placeholder { color: var(--cc-muted); }
+.input:focus-visible { outline: 3px solid var(--cc-demi-rim); outline-offset: 2px; }
+.send {
+  display: flex; width: 44px; height: 44px; flex-shrink: 0; align-items: center; justify-content: center;
+  border: 2px solid var(--cc-line); border-radius: 999px; background: var(--cc-lavender); color: #2B2B3A;
+  box-shadow: 3px 3px 0 var(--cc-line); transition: transform .16s var(--cc-ease), box-shadow .16s ease;
+}
+.send:active { transform: translate(2px, 2px) scale(.96); box-shadow: 1px 1px 0 var(--cc-line); }
+.send:disabled { opacity: .45; }
+.hint { display: flex; justify-content: space-between; gap: .5rem; padding: .25rem .5rem 0; font-size: .66rem; color: var(--cc-muted); }
+.over { color: var(--cc-bad); font-weight: 800; }
+
+.toast {
+  position: absolute; bottom: 6rem; left: 50%; z-index: 20; max-width: 90%; transform: translateX(-50%);
+  pointer-events: none; border: 2px solid var(--cc-line); border-radius: 14px; background: var(--cc-card);
+  color: var(--cc-text); padding: .5rem .75rem; font-size: .78rem; font-weight: 700; box-shadow: 3px 3px 0 var(--cc-line);
+}
+.toastErr { background: var(--cc-badbg); color: var(--cc-bad); }
+
+.phonePanel { min-height: 0; flex: 1 1 0%; overflow-y: auto; background: var(--cc-bg); }
+
+.aside {
+  display: none; min-height: 0; width: 380px; flex-shrink: 0; flex-direction: column; overflow: hidden;
+  border: 2px solid var(--cc-line); border-radius: var(--cc-r); background: var(--cc-bg); box-shadow: var(--cc-sh) var(--cc-line);
+}
+@media (min-width: 1024px) { .aside { display: flex; } .mobileOnly { display: none !important; } }
+.asideBody { min-height: 0; flex: 1 1 0%; overflow-y: auto; }
+.hide { display: none; }
+@media (min-width: 1024px) { .paneShow { display: flex; } }
+
+/* Links inside bubbles: 44 px tap height, readable on the mint bubble in both themes. */
+.bubble a { display: inline-block; min-height: 44px; line-height: 44px; vertical-align: middle; }
+.bubbleMine a { color: inherit; }
+
+/* Reply chips under Demi's latest message: pill buttons, left-aligned, wrap on phone width. */
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 .75rem; max-width: 100%; }
+.chip {
+  min-height: 40px; max-width: 100%; border: 2px solid var(--cc-line); border-radius: 999px; background: var(--cc-butter);
+  color: #2B2B3A; padding: 0 .9rem; font-size: .85rem; font-weight: 800; overflow-wrap: anywhere; box-shadow: 3px 3px 0 var(--cc-line);
+  transition: transform .16s var(--cc-ease), box-shadow .16s ease;
+}
+.chip:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--cc-line); }
+.chip:disabled { opacity: .5; }
+.chip:focus-visible { outline: 3px solid var(--cc-demi-rim); outline-offset: 2px; }
