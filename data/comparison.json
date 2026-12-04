@@ -1,0 +1,196 @@
+{
+  "v": 1,
+  "rows": [
+    {
+      "id": "what",
+      "label": "What it is and where you talk to it"
+    },
+    {
+      "id": "does",
+      "label": "What it can do for you"
+    },
+    {
+      "id": "acts",
+      "label": "Acts alone or asks first, in the maker's words"
+    },
+    {
+      "id": "price",
+      "label": "Price and free tier"
+    },
+    {
+      "id": "where",
+      "label": "Where it is available"
+    }
+  ],
+  "products": [
+    {
+      "id": "muse",
+      "name": "Muse",
+      "maker": "Meta",
+      "homeBuilt": false,
+      "officialSites": [
+        "about.fb.com"
+      ],
+      "cells": {
+        "what": {
+          "text": "Meta says \"Muse is a personal AI agent\" and that talking to it \"works just like messaging another person\", in the Muse app or directly in WhatsApp.",
+          "source": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
+          "checked": "2026-12-04"
+        },
+        "does": {
+          "text": "Meta says \"It can handle tasks, like sending an email or booking travel, and it can take on big audacious goals.\"",
+          "source": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
+          "checked": "2026-12-04"
+        },
+        "acts": {
+          "text": "Meta says \"Muse checks with the person before sensitive actions like sending an email or making a purchase.\"",
+          "source": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
+          "checked": "2026-12-04"
+        },
+        "price": {
+          "text": "Meta says \"It's free for most of what people need, with subscription plans for people who want to do more.\" No prices are given on that page. Check the maker's page for today's price.",
+          "source": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
+          "checked": "2026-12-04"
+        },
+        "where": {
+          "text": "Meta says \"Muse is rolling out in the US on iOS, Android, and muse.ai, and coming soon to AI glasses.\" The related-news box on that same page lists a later article, \"Muse Is Now Available in Singapore\".",
+          "source": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
+          "checked": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "dots",
+      "name": "dots",
+      "maker": "OpenAI",
+      "homeBuilt": false,
+      "officialSites": [
+        "openai.com"
+      ],
+      "cells": {
+        "what": {
+          "text": "OpenAI says \"Dots are remarkably capable, always-on agents built to handle everything\" and \"Your dot is always within reach, whether it is through ChatGPT, Slack, or Teams.\"",
+          "source": "https://openai.com/index/introducing-dots/",
+          "checked": "2026-12-04"
+        },
+        "does": {
+          "text": "OpenAI says \"Dots can do nearly anything using their own cloud computer, their own browser, and the apps you've connected.\"",
+          "source": "https://openai.com/index/introducing-dots/",
+          "checked": "2026-12-04"
+        },
+        "acts": {
+          "text": "OpenAI says \"Dots start with built-in rules for when to act independently and when to ask for approval.\"",
+          "source": "https://openai.com/index/introducing-dots/",
+          "checked": "2026-12-04"
+        },
+        "price": {
+          "text": "OpenAI says \"Your first dot is included in your Pro or Business Premium plan at no extra cost.\" Check the maker's page for today's price.",
+          "source": "https://openai.com/index/introducing-dots/",
+          "checked": "2026-12-04"
+        },
+        "where": {
+          "text": "OpenAI says \"Dots are rolling out today in ChatGPT to Pro and Business Premium users in eligible markets\" and \"Enterprise users (including Edu and Healthcare) can try the beta when their workspace admin enables it.\"",
+          "source": "https://openai.com/index/introducing-dots/",
+          "checked": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "grok-bot",
+      "name": "Grok Bot",
+      "maker": "SpaceXSI",
+      "homeBuilt": false,
+      "officialSites": [
+        "x.ai",
+        "grok.com"
+      ],
+      "cells": {
+        "what": {
+          "text": "The maker's page says \"Grok Bot is your team of always-on agents\" and \"Grok Bot is in beta\", and that you can message a Bot from your phone or desktop.",
+          "source": "https://grok.com/news/introducing-grok-bot",
+          "checked": "2026-12-04"
+        },
+        "does": {
+          "text": "The maker's page says \"They have their own computer, work inside tools and apps like you do, and keep working 24/7.\"",
+          "source": "https://grok.com/news/introducing-grok-bot",
+          "checked": "2026-12-04"
+        },
+        "acts": {
+          "text": "The maker's page says \"They finish jobs end to end, and only come back when something needs your approval.\"",
+          "source": "https://grok.com/news/introducing-grok-bot",
+          "checked": "2026-12-04"
+        },
+        "price": {
+          "text": "The maker's pricing page lists Grok Bot in its Premium plan at \"$30/month\" and includes it in the higher plans above it, and says \"Prices subject to change.\" That page does not list Grok Bot on its Free plan, shown at \"$0/month\". Check the maker's page for today's price.",
+          "source": "https://grok.com/pricing",
+          "checked": "2026-12-04"
+        },
+        "where": {
+          "text": "The maker's help page says \"Use the Grok Bot desktop app on macOS, Windows, or Linux, or the companion app on iOS or Android.\" It does not state which countries.",
+          "source": "https://docs.grok.com/grok-bot/faq",
+          "checked": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "duet",
+      "name": "Duet",
+      "maker": "Anthropic",
+      "homeBuilt": false,
+      "officialSites": [
+        "claude.com"
+      ],
+      "cells": {
+        "what": {
+          "text": "Anthropic says \"Claude Duet is a proactive agent that understands what needs your attention\" and \"Message Claude Duet in the app like a teammate you trust, through text or voice with no prompts or setup.\"",
+          "source": "https://claude.com/product/claude-duet",
+          "checked": "2026-12-04"
+        },
+        "does": {
+          "text": "Anthropic says \"It takes on tasks of all sizes, keeps working while you're away, and waits for your ok when it matters.\"",
+          "source": "https://claude.com/product/claude-duet",
+          "checked": "2026-12-04"
+        },
+        "acts": {
+          "text": "Anthropic says \"Claude Duet asks you before sensitive operations like sending messages or paying.\"",
+          "source": "https://claude.com/product/claude-duet",
+          "checked": "2026-12-04"
+        },
+        "price": {
+          "text": "Anthropic says \"During the research preview, Claude Duet is included with Pro, Max, and Ultra plans at no extra cost.\" Check the maker's page for today's price.",
+          "source": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+          "checked": "2026-12-04"
+        },
+        "where": {
+          "text": "Anthropic says \"Available in Pro, Max, and Ultra plans in the US, India, Indonesia, Brazil & Japan\", \"Claude Duet is a research preview on a waitlist for Claude Pro, Max, and Ultra subscribers in the US, India, Indonesia, Brazil & Japan\" and \"Claude Duet is a standalone app for iOS and Android.\" The page adds \"On a computer, you can open it on the web at claude.ai.\"",
+          "source": "https://claude.com/product/claude-duet",
+          "checked": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "demi",
+      "name": "Demi",
+      "maker": "home-built",
+      "homeBuilt": true,
+      "officialSites": [],
+      "cells": {
+        "what": {
+          "text": "A home-built assistant that lives in a messaging app my family already uses."
+        },
+        "does": {
+          "text": "A morning brief, watching the calendar and mail, and reminders."
+        },
+        "acts": {
+          "text": "She asks before she acts."
+        },
+        "price": {
+          "text": "The cost is my time: months of evenings and weekends to build, and upkeep every week."
+        },
+        "where": {
+          "text": "One family only."
+        }
+      }
+    }
+  ]
+}
